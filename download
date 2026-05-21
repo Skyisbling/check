@@ -1,0 +1,44 @@
+// ─── Shared Types ────────────────────────────────────────────────
+
+export type ColorVariant = 'blue' | 'teal' | 'green' | 'amber' | 'purple'
+
+export interface Feature {
+  id:          string
+  icon:        string
+  badge:       string
+  title:       string
+  description: string
+  color:       ColorVariant
+  metric:      string
+  metricLabel: string
+}
+
+export interface StatCard {
+  value:  string
+  label:  string
+  delta?: string
+}
+
+export interface WellnessMarker {
+  id:       string
+  label:    string
+  unit:     string
+  color:    string
+  maxVal:   number
+  current?: number
+  history?: number[]
+}
+
+export interface VoiceSession {
+  id:         string
+  date:       string
+  duration:   number   // seconds
+  score:      number   // 0-100
+  mood:       'positive' | 'neutral' | 'low' | 'stressed'
+  markers:    Record<string, number>
+}
+
+export interface NavLink {
+  href:  string
+  label: string
+}
